@@ -653,7 +653,7 @@ docs = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
-    { name = "semolina", specifier = ">=0.6,<0.10" },
+    { name = "semolina", specifier = ">=0.6,<0.11" },
     { name = "semolina", extras = ["databricks"], marker = "extra == 'databricks'" },
     { name = "semolina", extras = ["duckdb"], marker = "extra == 'duckdb'" },
     { name = "semolina", extras = ["snowflake"], marker = "extra == 'snowflake'" },
@@ -890,7 +890,7 @@ wheels = [
 
 [[package]]
 name = "ipython"
-version = "9.18.1"
+version = "9.19.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "colorama", marker = "sys_platform == 'win32'" },
@@ -905,9 +905,9 @@ dependencies = [
     { name = "traitlets" },
     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/04/0d945c72d5b77527273ecb4c66aa2436de7a3b3bbe3da345bf053232b886/ipython-9.18.1.tar.gz", hash = "sha256:6319c0f5372c196397899479e6db1783dd7937abae06815d1317e8d5d51aaaaf", size = 4437314, upload-time = "2026-11-02T09:19:55.55Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/7e/26321a87b91702b94b62a8d90acdbff90d7d928e0216457c24a30dc25b86/ipython-9.19.1.tar.gz", hash = "sha256:8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac", size = 4438506, upload-time = "2026-11-23T09:06:30.123Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bb/1c/91da4a1c541b75e97eb99d09c6a9b0534de55bb4a466669d1170e39b915c/ipython-9.18.1-py3-none-any.whl", hash = "sha256:997ce9140d374531a61069c70c0f9ef299d6dd3559ea0f94b8af589726e3c1d5", size = 649819, upload-time = "2026-11-02T09:19:53.32Z" },
+    { url = "https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af0ef806d026914dd8e9ba77c8abd633eef94ce6d9eb529/ipython-9.19.1-py3-none-any.whl", hash = "sha256:06158707d8bb83f0bb0f03cc358de185dcf2fe99187bbce03e9971c22616a7c5", size = 649865, upload-time = "2026-11-23T09:06:28.274Z" },
 ]
 
 [[package]]
@@ -1952,15 +1952,15 @@ wheels = [
 
 [[package]]
 name = "semolina"
-version = "0.9.1"
+version = "0.10.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "adbc-poolhouse" },
     { name = "s-layer-semantic-formats" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/55/24/a49aa336fbd59e2c5112f38569e5856a06d98185613b6c1c4fd86f999194/semolina-0.9.1.tar.gz", hash = "sha256:c6bc36b0e19bd575385dcff47d83600e44e460aca31990a88e99a2010f5ed002", size = 245369, upload-time = "2026-10-27T09:16:17.496Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0c/92/501f4fe99d7e51c4b12009e7a154f51a4291ddc826667653b58e1005d770/semolina-0.10.0.tar.gz", hash = "sha256:feb2e8b0b4ddbb60806ca24109287f107fd653196c56ed3fcac5f5e0d8d8976f", size = 246762, upload-time = "2026-11-20T22:45:09.65Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/d6/b3cffb5ff4397418467218a7c9c6df14ddc739e3a2846b328a3d10173543/semolina-0.9.1-py3-none-any.whl", hash = "sha256:d034e4110319104fc88b5e66160dfa927c682848cb8cf1786d4f23caa4de6201", size = 269168, upload-time = "2026-10-27T09:16:15.672Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/7d/d190106dd6420a64f769e9c8a42c2735d15057eb163c75fe64a125787c65/semolina-0.10.0-py3-none-any.whl", hash = "sha256:5f37f294ba14964fb9dd9b6fa005d1aaeeb9eb3b9eb8dd9d6092b9db18860dd4", size = 270429, upload-time = "2026-11-20T22:45:08.347Z" },
 ]
 
 [package.optional-dependencies]
