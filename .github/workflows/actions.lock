@@ -31,6 +31,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
     '.github/workflows/weekly.yml':
         - 'actions/checkout@v7.0.1'
+        - 'actions/create-github-app-token@v3.4.0'
         - 'astral-sh/setup-uv@v10.4.0'
 dependencies:
     'actions/checkout@v7.0.1':
