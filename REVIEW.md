@@ -68,8 +68,9 @@ already happened, named under "Source".
 - **When the diff changes a `uses:` line under `.github/workflows/`**
   Check: an action is referenced by a release tag, not a branch or a commit SHA. Local
   workflows (`uses: ./...`) carry no ref, and the reusable review-bot workflow
-  (`anentropic/github-reviewbot/...@main`) and `pypa/gh-action-pypi-publish@release/v1`
-  (the ref pypa documents) run at a branch on purpose; none of these is a finding.
+  (`anentropic/github-reviewbot/...@main`) runs at a branch on purpose; neither is a
+  finding. `pypa/gh-action-pypi-publish` is no exception: it takes a release tag, not
+  the `release/v1` branch its docs show.
   Also check `.github/workflows/actions.lock` changed in the same PR (`gh actions-lock
   --no-interactive`); the "Verify lockfile" check fails without it.
   Source: a branch ref (`dtolnay/rust-toolchain@stable`) broke every job's setup in
