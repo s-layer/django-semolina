@@ -39,17 +39,25 @@ jobs:
       - name: Report resolved Django version
         run: uv run python -c "import django; print('Django', django.get_version())"
 
-      # The universal lock pairs Python 3.11 with Django 5.2 LTS and 3.12+ with
-      # Django 6.x (6.0 dropped Python < 3.12), so the matrix above already
-      # exercises both ends of the supported Django range.
+      # The locked Django. Dependabot pins one version that also works on Python
+      # 3.11, so this is 5.2 LTS on both Pythons, not Django 6 (which needs 3.12).
       - name: Tests
         run: uv run pytest
 
-      # The one pairing the lock can never produce: the 5.2 LTS floor on a
-      # current Python, which is what conservative Django shops actually run.
+      # The 5.2 LTS floor on a current Python, which is what conservative Django
+      # shops actually run. Kept explicit so it doesn't depend on what the lock holds.
       - name: Tests (Django 5.2 LTS on current Python)
         if: matrix.python-version == '3.14'
         run: uv run --with 'django~=5.2.0' pytest
+
+      # The lock can't be relied on for Django 6 (see above), so install the newest
+      # release over it. This changes the environment: keep it after the other tests.
+      - name: Tests (newest Django)
+        if: matrix.python-version == '3.14'
+        run: |
+          uv pip install --upgrade django
+          uv run --no-sync python -c "import django; print('Django', django.get_version()); assert django.VERSION >= (6, 1)"
+          uv run --no-sync pytest
 
       - name: Cache pruning
         if: always()

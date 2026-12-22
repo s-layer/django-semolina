@@ -23,11 +23,12 @@ updates:
       # Sphinx 9.1 needs Python 3.12 and 9.2 needs 3.13, but this repo supports 3.11.
       # Dependabot runs on the Python in .python-version (3.14) and picks one Sphinx
       # version for every supported Python, so those releases never resolve and turn
-      # the run red. When requires-python moves to 3.12, change this to ">=9.2"; at
-      # 3.13, delete it.
+      # the run red. The lock's Sphinx entry for 3.12+ moves only by hand, with
+      # `uv lock --upgrade-package sphinx`. When requires-python moves to 3.12, change
+      # this to ">=9.2"; at 3.13, delete it.
       - dependency-name: "sphinx"
         versions: [">=9.1"]
-      # Same reason: Django 6 needs Python 3.12. Delete this rule when requires-python
-      # moves to 3.12.
+      # Same reason: Django 6 needs Python 3.12. CI tests the newest Django without the
+      # lock (quality.yml). Delete this rule when requires-python moves to 3.12.
       - dependency-name: "django"
         versions: [">=6.0"]

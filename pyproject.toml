@@ -8,6 +8,7 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Anentropic", email = "ego@anentropic.com" }
 ]
+# Raising this? Also narrow or delete the ignore rules in .github/dependabot.yml.
 requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -57,7 +58,8 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "basedpyright>=1.38.0",
-    # Unpinned: local dev tracks the newest Django. CI covers the 5.2 LTS floor.
+    # Unpinned, but Dependabot keeps the lock on 5.2 LTS while 3.11 is supported
+    # (.github/dependabot.yml). CI also tests the newest Django.
     "django",
     "django-stubs",
     "ipython>=9.10.0",
