@@ -13,11 +13,14 @@ uv tool install prek  # once; skip if prek is already on PATH
 prek run --all-files
 CI=true uv run pytest
 CI=true uv run --with 'django~=5.2.0' pytest
+uv pip install --upgrade django && CI=true uv run --no-sync pytest
 ```
 
-It passes when every command exits 0. The last line runs the suite on the Django 5.2 LTS
-floor with your current Python, as CI's newest-Python job does. The lock already pairs
-Python 3.11 with Django 5.2 and 3.12+ with Django 6.x.
+It passes when every command exits 0. The last two lines run the suite on the Django 5.2
+LTS floor and on the newest Django with your current Python, as CI's newest-Python job
+does. Django 6 needs Python 3.12 or later. The lock alone doesn't cover it: Dependabot
+keeps it on 5.2 while Python 3.11 is supported. The last line leaves the newest Django in
+your environment; `uv sync --locked --dev` puts the locked one back.
 
 `CI=true` turns on `tests/ci_skips.py`, which fails the run on any skip not allowed
 there, as CI does. Without it a skipped test only shows in the summary, and a run that
